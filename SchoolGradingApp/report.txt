@@ -1,0 +1,4 @@
+Alice Smith (ID: 101): Score = 84, Grade = A
+Bob Johnson (ID: 102): Score = 73, Grade = B
+Carol Lee (ID: 103): Score = 59, Grade = D
+Dave Brown (ID: 104): Score = 101, Grade = F
