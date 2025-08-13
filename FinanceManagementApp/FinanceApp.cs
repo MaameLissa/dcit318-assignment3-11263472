@@ -1,0 +1,31 @@
+using System;
+using System.Collections.Generic;
+
+public class FinanceApp
+{
+  private List<Transaction> _transactions = new();
+
+  public void Run()
+  {
+    var account = new SavingsAccount("ACC12345", 1000);
+
+    var t1 = new Transaction(1, DateTime.Now, 150, "Groceries");
+    var t2 = new Transaction(2, DateTime.Now, 300, "Utilities");
+    var t3 = new Transaction(3, DateTime.Now, 600, "Entertainment");
+
+    ITransactionProcessor p1 = new MobileMoneyProcessor();
+    ITransactionProcessor p2 = new BankTransferProcessor();
+    ITransactionProcessor p3 = new CryptoWalletProcessor();
+
+    p1.Process(t1);
+    account.ApplyTransaction(t1);
+
+    p2.Process(t2);
+    account.ApplyTransaction(t2);
+
+    p3.Process(t3);
+    account.ApplyTransaction(t3);
+
+    _transactions.AddRange(new[] { t1, t2, t3 });
+  }
+}
